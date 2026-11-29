@@ -1,0 +1,94 @@
+{
+  "prompt_version": "triage-v3",
+  "complaints": 30,
+  "product_accuracy": 0.8333333333333334,
+  "issue_accuracy": 0.4666666666666667,
+  "issue_valid_for_product": 1.0,
+  "risk_high": 21,
+  "risk_high_from_llm": 21,
+  "risk_raised_by_keywords_only": 0,
+  "by_product": {
+    "Checking or savings account": {
+      "n": 10,
+      "product_accuracy": 0.9,
+      "issue_accuracy": 0.4
+    },
+    "Credit card": {
+      "n": 10,
+      "product_accuracy": 0.7,
+      "issue_accuracy": 0.4
+    },
+    "Money transfer, virtual currency, or money service": {
+      "n": 10,
+      "product_accuracy": 0.9,
+      "issue_accuracy": 0.6
+    }
+  },
+  "issue_confusions": [
+    {
+      "cfpb": "Managing an account",
+      "agent": "Problem with a lender or other company charging your account",
+      "count": 3
+    },
+    {
+      "cfpb": "Problem with a purchase shown on your statement",
+      "agent": "Problem with a company's investigation into an existing problem",
+      "count": 2
+    },
+    {
+      "cfpb": "Problem with a purchase shown on your statement",
+      "agent": "Fraud or scam",
+      "count": 1
+    },
+    {
+      "cfpb": "Fees or interest",
+      "agent": "Closing an account",
+      "count": 1
+    },
+    {
+      "cfpb": "Trouble using your card",
+      "agent": "Other features, terms, or problems",
+      "count": 1
+    },
+    {
+      "cfpb": "Other features, terms, or problems",
+      "agent": "Other service problem",
+      "count": 1
+    },
+    {
+      "cfpb": "Managing an account",
+      "agent": "Closing an account",
+      "count": 1
+    },
+    {
+      "cfpb": "Managing an account",
+      "agent": "Trouble accessing funds in your mobile or digital wallet",
+      "count": 1
+    },
+    {
+      "cfpb": "Managing an account",
+      "agent": "Unable to get your credit report or credit score",
+      "count": 1
+    },
+    {
+      "cfpb": "Unauthorized transactions or other transaction problem",
+      "agent": "Problem with a lender or other company charging your account",
+      "count": 1
+    },
+    {
+      "cfpb": "Fraud or scam",
+      "agent": "Unauthorized transactions or other transaction problem",
+      "count": 1
+    },
+    {
+      "cfpb": "Trouble accessing funds in your mobile or digital wallet",
+      "agent": "Money was not available when promised",
+      "count": 1
+    },
+    {
+      "cfpb": "Trouble accessing funds in your mobile or digital wallet",
+      "agent": "Other service problem",
+      "count": 1
+    }
+  ]
+}

@@ -26,7 +26,10 @@ OUT_DIR = os.path.join(ROOT, "evals", "results")
 
 
 def main():
-    with open(os.path.join(ROOT, "data", "eval.csv"), encoding="utf-8") as f:
+    # optional: python evals/eval_triage.py data/eval_fresh.csv fresh
+    data_file = sys.argv[1] if len(sys.argv) > 1 else os.path.join("data", "eval.csv")
+    suffix = ("_" + sys.argv[2]) if len(sys.argv) > 2 else ""
+    with open(os.path.join(ROOT, data_file), encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
 
     results = []
@@ -45,11 +48,11 @@ def main():
             "llm_risk": out["llm_risk"],
             "keyword_hits": ", ".join(out["keyword_hits"]),
         })
-        print(f"{i:2}/30  product {'OK ' if results[-1]['product_match'] else 'X  '}"
+        print(f"{i:2}/{len(rows)}  product {'OK ' if results[-1]['product_match'] else 'X  '}"
               f" issue {'OK ' if results[-1]['issue_match'] else 'X  '} risk {out['risk']:<6}  {r['Complaint ID']}")
 
     os.makedirs(OUT_DIR, exist_ok=True)
-    with open(os.path.join(OUT_DIR, "triage_results.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(OUT_DIR, "triage_results" + suffix + ".csv"), "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=list(results[0].keys()))
         writer.writeheader()
         writer.writerows(results)
@@ -81,7 +84,7 @@ def main():
     for (expected, got), count in confusions.most_common():
         summary["issue_confusions"].append({"cfpb": expected, "agent": got, "count": count})
 
-    with open(os.path.join(OUT_DIR, "triage_summary.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(OUT_DIR, "triage_summary" + suffix + ".json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
     print()
