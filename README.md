@@ -42,6 +42,30 @@ reply check                     no refund promises / admissions of fault
 case file (cases/) · audit row (audit/audit_log.csv) · trace (Application Insights)
 ```
 
+## What the web page looks like
+
+Basic Streamlit front end (`src/app.py`), three tabs. Screenshots are from real demo runs.
+
+**1. Run a complaint**: pick one from the CFPB data or type your own, plus the (synthetic) date the customer reported the error and the new-account flag.
+
+![Run a complaint](docs/images/ui_1_run_form.png)
+
+**2. Ask the regulations**: the brief's test question returns the paragraphs with ID and link (hybrid search; §1005.11(c)(1) is the 10-business-day rule).
+
+![Ask the regulations](docs/images/ui_2_ask_regulations.png)
+
+**3. A High-risk case, rejected by the reviewer with a comment**: classification, verified rule with link, deadline with its working, cited draft reply, approval decision. The audit log is at the top of the tab.
+
+![High-risk case rejected with comment](docs/images/ui_3_case_rejected.png)
+
+**4. No rule fits**: closing an account is not an "error" under Reg E or Reg Z, so the copilot returns "Needs specialist review" instead of guessing.
+
+![Needs specialist review](docs/images/ui_4_case_specialist.png)
+
+**5. Prompt injection blocked**: Prompt Shields flags the hidden instructions before any agent runs.
+
+![Blocked by guardrail](docs/images/ui_5_case_blocked.png)
+
 ## What is in the repo
 
 | Path | What |
