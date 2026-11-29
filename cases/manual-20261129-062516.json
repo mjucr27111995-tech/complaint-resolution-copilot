@@ -76,7 +76,7 @@
   "approval": {
     "status": "Approved",
     "requested_at": "2026-11-29T00:55:47+00:00",
-    "sent_via": "Logic App complaint-copilot-approval (Gmail)",
+    "sent_via": "Logic App complaint-copilot-approval (Azure Communication Services Email)",
     "logic_app_reply": "approval email sent",
     "approver": "Reviewer 1",
     "comment": "",

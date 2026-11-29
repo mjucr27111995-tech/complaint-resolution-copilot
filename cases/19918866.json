@@ -1,0 +1,60 @@
+{
+  "complaint": {
+    "complaint_id": "19918866",
+    "source": "CFPB (data/build.csv)",
+    "date_received": "2026-03-03",
+    "cfpb_product": "Checking or savings account",
+    "cfpb_issue": "Closing an account",
+    "text": "I had WElls Fargo checking account. Long long time back I asked them to close the account. In fact filed the CFPB complaint also. I have no idea- why they haven't closed it till now? I dont want to bank with them. Close this account. close the account. no need to contact me or bug me. I dont have time to deal with them -i wont be spending any time to deal with them. Send me a usps mail if they want to deal with me. if there is any money in the account- send it by check. if they have deducted any illegal or unnecessary fees- refund it. send it to my last know address.",
+    "synth_error_reported_date": "2026-02-18",
+    "synth_new_account": false
+  },
+  "triage": {
+    "product": "Checking or savings account",
+    "issue": "Closing an account",
+    "risk": "Normal",
+    "risk_reason": "The complaint is about closing an account with no indication of unauthorized transactions or fraud.",
+    "llm_risk": "Normal",
+    "keyword_hits": []
+  },
+  "rule": {
+    "regulation": "Reg E",
+    "paragraph": "",
+    "url": "",
+    "why_this_rule": "",
+    "citation_verified": null
+  },
+  "deadline": {
+    "due_date": "",
+    "due_date_verified": null,
+    "working": null
+  },
+  "draft_reply": "",
+  "specialist_reason": "The complaint concerns closing a checking account, which is not an error covered under Regulation E's definition of error. Reg E addresses errors related to electronic fund transfers, not account closure requests. Specialist review is needed to handle account closure procedures.",
+  "resolution_steps": [
+    {
+      "step": "search",
+      "query": "closing account",
+      "regulation": "Reg E",
+      "results": [
+        "12 CFR 1005.11(b)(1)",
+        "12 CFR 1005.11(d)(2)",
+        "12 CFR 1005.11(c)(3)"
+      ]
+    }
+  ],
+  "guardrail": {
+    "blocked": false,
+    "prompt_shields": "no attack detected",
+    "reply_check": "passed"
+  },
+  "status": "Needs specialist review",
+  "approval": null,
+  "meta": {
+    "model": "gpt-4.1-mini",
+    "triage_prompt_version": "triage-v3",
+    "resolution_prompt_version": "resolution-v2",
+    "created_at": "2026-11-29T03:00:01+00:00",
+    "trace_id": "ce50d003ba8fa37d84f757c957e0db16"
+  }
+}

@@ -112,7 +112,7 @@ def request_approval(record):
     return {
         "status": "Pending",
         "requested_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "sent_via": "Logic App complaint-copilot-approval (Gmail)",
+        "sent_via": "Logic App complaint-copilot-approval (Azure Communication Services Email)",
         "logic_app_reply": reply.get("status"),
     }
 

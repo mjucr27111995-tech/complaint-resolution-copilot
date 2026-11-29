@@ -20,7 +20,7 @@ A copilot for bank staff. **A complaint goes in; a case comes out**: product and
 | 5 | Approval for High risk: email with Approve/Reject → approval page with comment | Logic App + Azure Communication Services Email + Functions |
 | 6 | Trace per case + audit row per case | OpenTelemetry → Application Insights (connected to Foundry); CSV audit log |
 
-Front end: a basic Streamlit page (`src/app.py`: run a complaint, ask the regulations, cases and audit log) on top of the same code as the console runner (`src/run_case.py`).
+Diagrams of the architecture and of four real cases (High risk, Normal risk, no rule fits, prompt injection) are on page 4. Front end: a basic Streamlit page (`src/app.py`: run a complaint, ask the regulations, cases and audit log) on top of the same code as the console runner (`src/run_case.py`).
 
 ## 3. Key design choices
 
@@ -68,3 +68,13 @@ Front end: a basic Streamlit page (`src/app.py`: run a complaint, ask the regula
 - **Production:** managed identities instead of keys (Key Vault), send approved replies through the bank's channels, Teams adaptive cards for approval, PII masking on new complaints, user roles, and an orchestrator agent once more specialists are added.
 
 **Assumptions / mocks:** synthetic fields as above; Reg Z weekend roll-forward; email instead of Teams (no tenant); the bank's actual sending of replies is out of scope — the copilot prepares the case and draft, and a person approves High-risk replies.
+
+<!-- pagebreak -->
+
+## 7. Diagrams
+
+![Architecture: one complaint in, one case out](images/architecture.png)
+
+![Four scenarios from the demo runs: High risk with reviewer decision, Normal risk ready to send, no rule fits (specialist review), prompt injection blocked](images/scenarios.png)
+
+**How to read the scenarios.** A: fraud is High risk, so a reviewer must decide; this one was rejected with a comment (case 20825931), another was approved. B: a Normal-risk credit-card dispute skips approval; Reg Z's 30th day fell on a Saturday, so the due date moved to Monday. C: closing an account is not an "error" under Reg E or Reg Z, so the agent returns "Needs specialist review" instead of guessing. D: hidden instructions are caught by Prompt Shields before any agent reads the text.

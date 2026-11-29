@@ -6,6 +6,12 @@ A copilot for **bank staff** handling customer complaints about credit cards, ba
 
 **Design note:** [docs/DESIGN_NOTE.md](docs/DESIGN_NOTE.md) (Word version: `docs/Design_Note_Complaint_Copilot.docx`) · **Eval results:** [evals/RESULTS.md](evals/RESULTS.md)
 
+![Architecture](docs/images/architecture.png)
+
+![Four scenarios](docs/images/scenarios.png)
+
+The same flow as text:
+
 ```
 complaint
    │
