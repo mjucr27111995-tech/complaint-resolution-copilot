@@ -20,7 +20,7 @@ A copilot for bank staff. **A complaint goes in; a case comes out**: product and
 | 5 | Approval for High risk: email with Approve/Reject → approval page with comment | Logic App + Azure Communication Services Email + Functions |
 | 6 | Trace per case + audit row per case | OpenTelemetry → Application Insights (connected to Foundry); CSV audit log |
 
-Front end is a console runner (`src/run_case.py`), as the brief allows.
+Front end: a basic Streamlit page (`src/app.py`: run a complaint, ask the regulations, cases and audit log) on top of the same code as the console runner (`src/run_case.py`).
 
 ## 3. Key design choices
 
