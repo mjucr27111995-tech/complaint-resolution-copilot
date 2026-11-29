@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "description": "Risk rules for the Triage Agent. Risk is High if the LLM says High using llm_rules, OR any keyword below appears in the complaint text (code check, can only raise risk to High, never lower it). Otherwise Normal.",
+
+  "llm_rules": [
+    "High if the customer says money left their account or card without their permission (unauthorized transaction or transfer).",
+    "High if the complaint is about fraud, a scam, stolen money, or identity theft.",
+    "High if the customer cannot access their money (account frozen, funds held, money not available).",
+    "High if the Issue is 'Fraud or scam' or 'Unauthorized transactions or other transaction problem'.",
+    "Otherwise Normal."
+  ],
+
+  "keywords": [
+    "unauthorized",
+    "unauthorised",
+    "didn't authorize",
+    "did not authorize",
+    "didn't make",
+    "did not make",
+    "fraud",
+    "scam",
+    "stolen",
+    "identity theft",
+    "frozen",
+    "can't access my money",
+    "cannot access my money"
+  ]
+}

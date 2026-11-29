@@ -1,0 +1,115 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "Part D approval flow: a Logic App that receives a High-risk case and emails the reviewer an approve/reject request via Azure Communication Services Email (send-only; no access to any mailbox). The decision is captured on the approval page (Function App)."
+  },
+  "parameters": {
+    "location": { "type": "string", "defaultValue": "eastus2" },
+    "logicAppName": { "type": "string", "defaultValue": "complaint-copilot-approval" },
+    "emailConnectionName": { "type": "string", "defaultValue": "acsemail" },
+    "acsConnectionString": { "type": "securestring" },
+    "senderAddress": { "type": "string" }
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Web/connections",
+      "apiVersion": "2016-06-01",
+      "name": "[parameters('emailConnectionName')]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "displayName": "Azure Communication Email (approval emails)",
+        "api": {
+          "id": "[subscriptionResourceId('Microsoft.Web/locations/managedApis', parameters('location'), 'acsemail')]"
+        },
+        "parameterValues": {
+          "api_key": "[parameters('acsConnectionString')]"
+        }
+      }
+    },
+    {
+      "type": "Microsoft.Logic/workflows",
+      "apiVersion": "2019-05-01",
+      "name": "[parameters('logicAppName')]",
+      "location": "[parameters('location')]",
+      "dependsOn": [
+        "[resourceId('Microsoft.Web/connections', parameters('emailConnectionName'))]"
+      ],
+      "properties": {
+        "state": "Enabled",
+        "parameters": {
+          "$connections": {
+            "value": {
+              "acsemail": {
+                "connectionId": "[resourceId('Microsoft.Web/connections', parameters('emailConnectionName'))]",
+                "connectionName": "[parameters('emailConnectionName')]",
+                "id": "[subscriptionResourceId('Microsoft.Web/locations/managedApis', parameters('location'), 'acsemail')]"
+              }
+            }
+          }
+        },
+        "definition": {
+          "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+          "contentVersion": "1.0.0.0",
+          "parameters": {
+            "$connections": { "type": "Object", "defaultValue": {} }
+          },
+          "triggers": {
+            "When_a_case_needs_approval": {
+              "type": "Request",
+              "kind": "Http",
+              "inputs": {
+                "method": "POST",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "case_id": { "type": "string" },
+                    "to": { "type": "string" },
+                    "subject": { "type": "string" },
+                    "html": { "type": "string" }
+                  },
+                  "required": ["case_id", "to", "subject", "html"]
+                }
+              }
+            }
+          },
+          "actions": {
+            "Send_approval_email": {
+              "type": "ApiConnection",
+              "runAfter": {},
+              "inputs": {
+                "host": {
+                  "connection": { "name": "@parameters('$connections')['acsemail']['connectionId']" }
+                },
+                "method": "post",
+                "path": "/emails:sendGAVersion",
+                "queries": { "api-version": "2023-03-31" },
+                "body": {
+                  "senderAddress": "[parameters('senderAddress')]",
+                  "recipients": {
+                    "to": [ { "address": "@triggerBody()?['to']" } ]
+                  },
+                  "content": {
+                    "subject": "@triggerBody()?['subject']",
+                    "html": "@triggerBody()?['html']"
+                  },
+                  "importance": "High"
+                }
+              }
+            },
+            "Reply_sent": {
+              "type": "Response",
+              "kind": "Http",
+              "runAfter": { "Send_approval_email": ["Succeeded"] },
+              "inputs": {
+                "statusCode": 200,
+                "body": { "status": "approval email sent", "case_id": "@triggerBody()?['case_id']" }
+              }
+            }
+          },
+          "outputs": {}
+        }
+      }
+    }
+  ]
+}

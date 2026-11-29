@@ -1,0 +1,94 @@
+{
+  "complaint": {
+    "complaint_id": "20825931",
+    "source": "CFPB (data/build.csv)",
+    "date_received": "2026-03-31",
+    "cfpb_product": "Money transfer, virtual currency, or money service",
+    "cfpb_issue": "Fraud or scam",
+    "text": "On XX/XX/2026, my Cash App account was compromised and multiple unauthorized transactions were made without my knowledge or consent. At the time these transactions occurred ( between approximately XXXXXXXX XXXX and XXXXXXXX XXXX ), I was asleep at home preparing to wake up and take my child to XXXX I woke up around XXXXXXXX XXXX I discovered that my account balance had been completely drained. Upon reviewing my account, I found five transactions that I did not authorize in the following amounts : {$19.00} at XXXXXXXX XXXX {$390.00} at XXXXXXXX XXXX {$870.00} at XXXXXXXX XXXX {$9.00} at XXXX XXXX {$290.00} at XXXX XXXX Additionally, I received an email notification indicating that a device located in California had logged into my account. I have never been to California, and this strongly indicates unauthorized access.The funds taken were from my recently deposited tax refund, making this a case involving identity theft and financial harm.I contacted Cash App support immediately and reported the fraud. However, my dispute was denied on the basis that I was logged in at the time of the transactions. This does not account for the possibility of account compromise, unauthorized device access, or session hijacking.I specifically requested that Cash App review login IP addresses, device history, and recipient account activity, but no meaningful investigation or explanation was provided. Also I was even logged out of my account my account name was changed my email was removed and I couldnt access it until I called them to get my email back on the account",
+    "synth_error_reported_date": "2026-03-04",
+    "synth_new_account": false
+  },
+  "triage": {
+    "product": "Money transfer, virtual currency, or money service",
+    "issue": "Unauthorized transactions or other transaction problem",
+    "risk": "High",
+    "risk_reason": "High risk due to unauthorized transactions and account compromise resulting in loss of funds.",
+    "llm_risk": "High",
+    "keyword_hits": [
+      "unauthorized",
+      "did not authorize",
+      "fraud",
+      "identity theft"
+    ]
+  },
+  "rule": {
+    "regulation": "Reg E",
+    "paragraph": "12 CFR 1005.11(c)(1)",
+    "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.11#p-1005.11(c)(1)",
+    "why_this_rule": "The complaint describes unauthorized electronic fund transfers, which are defined as errors under Reg E 12 CFR 1005.11(a)(1)(i).",
+    "citation_verified": true
+  },
+  "deadline": {
+    "due_date": "2026-03-18",
+    "due_date_verified": true,
+    "working": {
+      "rule": "Reg E",
+      "paragraph": "12 CFR 1005.11(c)(1)",
+      "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.11#p-1005.11(c)(1)",
+      "start_date": "2026-03-04",
+      "new_account": false,
+      "days_allowed": 10,
+      "day_type": "business days",
+      "weekend_days_skipped": [
+        "2026-03-07",
+        "2026-03-08",
+        "2026-03-14",
+        "2026-03-15"
+      ],
+      "holidays_skipped": [],
+      "due_date": "2026-03-18"
+    }
+  },
+  "draft_reply": "Thank you for reporting the unauthorized transactions on your Cash App account. We take such matters seriously and will begin investigating your claim promptly. Under Regulation E, we will determine whether an error occurred and notify you of the results by March 18, 2026. This date reflects the 10 business day investigation period starting from when you reported the issue on March 4, 2026, as per 12 CFR 1005.11(c)(1). We appreciate your patience while we review your case thoroughly.",
+  "specialist_reason": "",
+  "resolution_steps": [
+    {
+      "step": "search",
+      "query": "unauthorized transactions money transfer virtual currency",
+      "regulation": "Reg E",
+      "results": [
+        "12 CFR 1005.11(a)(1)",
+        "12 CFR 1005.11(c)(4)",
+        "12 CFR 1005.11(c)(2)"
+      ]
+    },
+    {
+      "step": "deadline_tool (MCP)",
+      "arguments": {
+        "rule": "Reg E",
+        "error_reported_date": "2026-03-04",
+        "new_account": false
+      },
+      "due_date": "2026-03-18",
+      "paragraph": "12 CFR 1005.11(c)(1)",
+      "holidays_skipped": []
+    }
+  ],
+  "status": "Rejected",
+  "approval": {
+    "status": "Rejected",
+    "requested_at": "2026-11-29T00:47:57+00:00",
+    "sent_via": "Logic App complaint-copilot-approval (Gmail)",
+    "logic_app_reply": "approval email sent",
+    "approver": "Reviewer 1",
+    "comment": "Mention provisional credit under (c)(2)",
+    "decided_at": "2026-11-29T00:54:34+00:00"
+  },
+  "meta": {
+    "model": "gpt-4.1-mini",
+    "triage_prompt_version": "triage-v1",
+    "resolution_prompt_version": "resolution-v2",
+    "created_at": "2026-11-29T00:47:52+00:00"
+  }
+}

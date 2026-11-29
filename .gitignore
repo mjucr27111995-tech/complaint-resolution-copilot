@@ -1,0 +1,13 @@
+# secrets - never commit
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# raw downloads (too big, re-downloadable)
+data/raw/
+
+# build output
+build/

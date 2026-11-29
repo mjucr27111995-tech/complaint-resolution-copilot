@@ -1,0 +1,62 @@
+[
+  {
+    "id": "Q1",
+    "question": "How long does the bank have to investigate an account error?",
+    "expected_paragraph": "1005.11(c)(1)",
+    "expected_answer": "The bank must determine whether an error occurred within 10 business days of receiving the notice of error (Reg E 1005.11(c)(1))."
+  },
+  {
+    "id": "Q2",
+    "question": "What can the bank do if it cannot finish investigating within 10 business days?",
+    "expected_paragraph": "1005.11(c)(2)",
+    "expected_answer": "It may take up to 45 days if it provisionally credits the consumer's account within 10 business days and tells the consumer (Reg E 1005.11(c)(2))."
+  },
+  {
+    "id": "Q3",
+    "question": "How long does the bank have to investigate an error on a newly opened account?",
+    "expected_paragraph": "1005.11(c)(3)",
+    "expected_answer": "20 business days instead of 10 if the transfer happened within 30 days after the first deposit to the account (Reg E 1005.11(c)(3)(i))."
+  },
+  {
+    "id": "Q4",
+    "question": "What counts as an error for an electronic fund transfer?",
+    "expected_paragraph": "1005.11(a)(1)",
+    "expected_answer": "For example an unauthorized transfer, an incorrect transfer, a transfer missing from the statement, a computational error, or receiving the wrong amount from an ATM (Reg E 1005.11(a)(1))."
+  },
+  {
+    "id": "Q5",
+    "question": "How long does a customer have to report an error on their bank statement?",
+    "expected_paragraph": "1005.11(b)(1)",
+    "expected_answer": "The notice must reach the bank no later than 60 days after the bank sent the statement that first shows the error (Reg E 1005.11(b)(1))."
+  },
+  {
+    "id": "Q6",
+    "question": "Can the bank ask the customer to confirm a phone complaint in writing?",
+    "expected_paragraph": "1005.11(b)(2)",
+    "expected_answer": "Yes, it may require written confirmation within 10 business days of an oral notice, and must tell the customer and give the address (Reg E 1005.11(b)(2))."
+  },
+  {
+    "id": "Q7",
+    "question": "When must a credit card company acknowledge a billing error notice?",
+    "expected_paragraph": "1026.13(c)(1)",
+    "expected_answer": "Within 30 days of receiving the billing error notice, unless it resolves the dispute within that time (Reg Z 1026.13(c)(1))."
+  },
+  {
+    "id": "Q8",
+    "question": "How long does a credit card company have to resolve a billing dispute?",
+    "expected_paragraph": "1026.13(c)(2)",
+    "expected_answer": "Within two complete billing cycles, and no later than 90 days after receiving the notice (Reg Z 1026.13(c)(2))."
+  },
+  {
+    "id": "Q9",
+    "question": "Does the customer have to pay the disputed amount while a credit card dispute is open?",
+    "expected_paragraph": "1026.13(d)(1)",
+    "expected_answer": "No. The consumer need not pay the disputed amount and related charges, and the creditor may not try to collect it while the dispute is pending (Reg Z 1026.13(d)(1))."
+  },
+  {
+    "id": "Q10",
+    "question": "Is a credit card charge for goods that were never delivered a billing error?",
+    "expected_paragraph": "1026.13(a)(3)",
+    "expected_answer": "Yes. A charge for property or services not accepted by the consumer or not delivered as agreed is a billing error (Reg Z 1026.13(a)(3))."
+  }
+]

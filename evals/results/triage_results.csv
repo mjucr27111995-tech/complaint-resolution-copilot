@@ -1,0 +1,31 @@
+complaint_id,cfpb_product,agent_product,product_match,cfpb_issue,agent_issue,issue_match,issue_valid_for_product,risk,llm_risk,keyword_hits
+19969243,Credit card,Credit card,True,Problem with a purchase shown on your statement,Problem with a purchase shown on your statement,True,True,High,High,fraud
+19901235,Credit card,Credit card,True,Fees or interest,Fees or interest,True,True,Normal,Normal,
+20156045,Credit card,Credit card,True,"Other features, terms, or problems",Closing your account,False,True,Normal,Normal,
+20369176,Credit card,Checking or savings account,False,"Other features, terms, or problems",Problem caused by your funds being low,False,True,Normal,Normal,
+19976788,Credit card,Credit card,True,Problem with a purchase shown on your statement,Problem with a company's investigation into an existing problem,False,True,Normal,Normal,
+20067675,Credit card,Credit card,True,Problem when making payments,Trouble using your card,False,True,High,High,fraud
+20754057,Credit card,Credit card,True,Problem with a purchase shown on your statement,Problem with a company's investigation into an existing problem,False,True,High,High,scam
+20491072,Credit card,"Money transfer, virtual currency, or money service",False,Problem with a purchase shown on your statement,Fraud or scam,False,True,High,High,fraud
+20075490,Credit card,Credit card,True,Problem with a purchase shown on your statement,Problem with a purchase shown on your statement,True,True,High,High,"fraud, scam"
+20078147,Credit card,Credit card,True,Problem when making payments,Problem when making payments,True,True,Normal,Normal,
+20220014,Checking or savings account,"Money transfer, virtual currency, or money service",False,Managing an account,Trouble accessing funds in your mobile or digital wallet,False,True,High,High,frozen
+20074800,Checking or savings account,Checking or savings account,True,Managing an account,Managing an account,True,True,High,High,
+20223337,Checking or savings account,"Money transfer, virtual currency, or money service",False,Problem with a lender or other company charging your account,Unauthorized transactions or other transaction problem,False,True,High,High,
+20378357,Checking or savings account,Checking or savings account,True,Managing an account,Managing an account,True,True,Normal,Normal,
+20508701,Checking or savings account,Checking or savings account,True,Managing an account,Problem with a company's investigation into an existing problem,False,True,High,High,"unauthorized, fraud"
+19941368,Checking or savings account,Checking or savings account,True,Closing an account,Closing an account,True,True,High,High,
+20375100,Checking or savings account,Checking or savings account,True,Problem caused by your funds being low,Problem with a lender or other company charging your account,False,True,High,High,fraud
+20077067,Checking or savings account,Checking or savings account,True,Managing an account,Managing an account,True,True,High,High,
+20074715,Checking or savings account,Checking or savings account,True,Problem caused by your funds being low,Problem with a company's investigation into an existing problem,False,True,High,High,"fraud, scam"
+19890190,Checking or savings account,Checking or savings account,True,Managing an account,Problem with a company's investigation into an existing problem,False,True,High,High,
+20578860,"Money transfer, virtual currency, or money service",Checking or savings account,False,Unauthorized transactions or other transaction problem,Problem with a company's investigation into an existing problem,False,True,High,High,"unauthorized, stolen"
+19968011,"Money transfer, virtual currency, or money service","Money transfer, virtual currency, or money service",True,Other transaction problem,Unauthorized transactions or other transaction problem,False,True,High,High,
+19969197,"Money transfer, virtual currency, or money service",Checking or savings account,False,Fraud or scam,Problem with fraud alerts or security freezes,False,True,High,High,fraud
+20343587,"Money transfer, virtual currency, or money service","Money transfer, virtual currency, or money service",True,Fraud or scam,Fraud or scam,True,True,High,High,"fraud, scam"
+20705523,"Money transfer, virtual currency, or money service","Money transfer, virtual currency, or money service",True,Other transaction problem,Other transaction problem,True,True,High,High,
+20344466,"Money transfer, virtual currency, or money service",Checking or savings account,False,Fraud or scam,Problem with fraud alerts or security freezes,False,True,High,High,identity theft
+20397442,"Money transfer, virtual currency, or money service","Money transfer, virtual currency, or money service",True,Fraud or scam,Fraud or scam,True,True,High,High,"scam, stolen"
+20761084,"Money transfer, virtual currency, or money service","Money transfer, virtual currency, or money service",True,Confusing or missing disclosures,Other service problem,False,True,High,High,
+20703023,"Money transfer, virtual currency, or money service",Checking or savings account,False,Unauthorized transactions or other transaction problem,Problem with a company's investigation into an existing problem,False,True,High,High,
+20219314,"Money transfer, virtual currency, or money service",Checking or savings account,False,Unauthorized transactions or other transaction problem,Problem with a lender or other company charging your account,False,True,High,High,

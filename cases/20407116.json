@@ -1,0 +1,88 @@
+{
+  "complaint": {
+    "complaint_id": "20407116",
+    "source": "CFPB (data/build.csv)",
+    "date_received": "2026-03-19",
+    "cfpb_product": "Checking or savings account",
+    "cfpb_issue": "Managing an account",
+    "text": "on XX/XX/year>, identified by PayPal Transaction ID XXXX, PayPal and XXXX, acting in concert through their payment processing systems, facilitated and/or failed to prevent or reverse the unauthorized withdrawal and conversion of exactly {$540.00} from my personal XXXX Simple XXXX account ( ending XXXX, debit card ending XXXX ) without my knowledge, consent, or authorization. This charge appeared through multiple merchant descriptions on the bank statement posted XX/XX/year> ( detailed below ). Despite timely notice and demand, both entities have refused to investigate, recredit, or return the stolen funds. This demand is predicated upon, and incorporates by reference, the XXXX XXXX of the land and the statutory and XXXX XXXXuthorities set forth below. My position is bulletproof against any constitutional or statutory challenge because every element of each claim is satisfied by the plain facts, the precise definitions of controlling legal dictionaries, and binding precedent that admits of no contrary interpretation.",
+    "synth_error_reported_date": "2026-03-08",
+    "synth_new_account": false
+  },
+  "triage": {
+    "product": "Checking or savings account",
+    "issue": "Unauthorized transactions or other transaction problem",
+    "risk": "High",
+    "risk_reason": "High because the customer reports unauthorized withdrawal of funds from their account.",
+    "llm_risk": "High",
+    "keyword_hits": [
+      "unauthorized",
+      "stolen"
+    ]
+  },
+  "rule": {
+    "regulation": "Reg E",
+    "paragraph": "12 CFR 1005.11(c)(1)",
+    "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.11#p-1005.11(c)(1)",
+    "why_this_rule": "The complaint describes an unauthorized electronic fund transfer from the customer's checking account, which is an error covered under Regulation E's definition of error for unauthorized transactions.",
+    "citation_verified": true
+  },
+  "deadline": {
+    "due_date": "2026-03-20",
+    "due_date_verified": true,
+    "working": {
+      "rule": "Reg E",
+      "paragraph": "12 CFR 1005.11(c)(1)",
+      "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.11#p-1005.11(c)(1)",
+      "start_date": "2026-03-08",
+      "new_account": false,
+      "days_allowed": 10,
+      "day_type": "business days",
+      "weekend_days_skipped": [
+        "2026-03-14",
+        "2026-03-15"
+      ],
+      "holidays_skipped": [],
+      "due_date": "2026-03-20"
+    }
+  },
+  "draft_reply": "Thank you for notifying us about the unauthorized transaction on your account. We will investigate this matter promptly and determine whether an error occurred by March 20, 2026, as required by Regulation E, 12 CFR 1005.11(c)(1). After completing our investigation, we will report the results to you within three business days. We appreciate your patience while we work to resolve this issue.",
+  "specialist_reason": "",
+  "resolution_steps": [
+    {
+      "step": "search",
+      "query": "unauthorized transactions error investigation deadline",
+      "regulation": "Reg E",
+      "results": [
+        "12 CFR 1005.11(c)(2)",
+        "12 CFR 1005.11(c)(3)",
+        "12 CFR 1005.11(c)(4)"
+      ]
+    },
+    {
+      "step": "deadline_tool (MCP)",
+      "arguments": {
+        "rule": "Reg E",
+        "error_reported_date": "2026-03-08",
+        "new_account": false
+      },
+      "due_date": "2026-03-20",
+      "paragraph": "12 CFR 1005.11(c)(1)",
+      "holidays_skipped": []
+    }
+  ],
+  "status": "Pending approval",
+  "approval": {
+    "status": "Pending",
+    "requested_at": "2026-11-29T01:01:18+00:00",
+    "sent_via": "Logic App complaint-copilot-approval (Gmail)",
+    "logic_app_reply": "approval email sent"
+  },
+  "meta": {
+    "model": "gpt-4.1-mini",
+    "triage_prompt_version": "triage-v1",
+    "resolution_prompt_version": "resolution-v2",
+    "created_at": "2026-11-29T01:01:14+00:00",
+    "trace_id": "12f635f36e5a00eb44f726e85d2eaa32"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "questions": 10,
+  "keyword_hit_at_1": 0.2,
+  "keyword_hit_at_3": 0.6,
+  "hybrid_hit_at_1": 0.3,
+  "hybrid_hit_at_3": 1.0,
+  "answer_cites_expected_paragraph": 1.0,
+  "groundedness_avg": 5.0,
+  "groundedness_pass_rate": 1.0,
+  "relevance_avg": 4.9,
+  "relevance_pass_rate": 1.0
+}

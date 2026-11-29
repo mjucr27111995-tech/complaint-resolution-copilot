@@ -1,0 +1,50 @@
+{
+  "Credit card": [
+    "Problem with a purchase shown on your statement",
+    "Other features, terms, or problems",
+    "Fees or interest",
+    "Getting a credit card",
+    "Incorrect information on your report",
+    "Closing your account",
+    "Problem when making payments",
+    "Advertising and marketing, including promotional offers",
+    "Trouble using your card",
+    "Problem with a company's investigation into an existing problem",
+    "Struggling to pay your bill",
+    "Improper use of your report",
+    "Credit monitoring or identity theft protection services",
+    "Problem with fraud alerts or security freezes",
+    "Unable to get your credit report or credit score"
+  ],
+  "Checking or savings account": [
+    "Managing an account",
+    "Problem with a lender or other company charging your account",
+    "Closing an account",
+    "Opening an account",
+    "Problem caused by your funds being low",
+    "Incorrect information on your report",
+    "Problem with a company's investigation into an existing problem",
+    "Problem with fraud alerts or security freezes",
+    "Improper use of your report",
+    "Credit monitoring or identity theft protection services",
+    "Unable to get your credit report or credit score"
+  ],
+  "Money transfer, virtual currency, or money service": [
+    "Fraud or scam",
+    "Unauthorized transactions or other transaction problem",
+    "Other transaction problem",
+    "Trouble accessing funds in your mobile or digital wallet",
+    "Money was not available when promised",
+    "Managing, opening, or closing your mobile wallet account",
+    "Other service problem",
+    "Confusing or missing disclosures",
+    "Unexpected or other fees",
+    "Problem with customer service",
+    "Wrong amount charged or received",
+    "Lost or stolen money order",
+    "Confusing or misleading advertising or marketing",
+    "Problem adding money",
+    "Overdraft, savings, or rewards features",
+    "Incorrect exchange rate"
+  ]
+}

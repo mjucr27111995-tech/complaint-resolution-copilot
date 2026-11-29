@@ -1,0 +1,104 @@
+{
+  "prompt_version": "triage-v1",
+  "complaints": 30,
+  "product_accuracy": 0.7333333333333333,
+  "issue_accuracy": 0.3,
+  "issue_valid_for_product": 0.6666666666666666,
+  "risk_high": 23,
+  "risk_high_from_llm": 23,
+  "risk_raised_by_keywords_only": 0,
+  "by_product": {
+    "Checking or savings account": {
+      "n": 10,
+      "product_accuracy": 0.9,
+      "issue_accuracy": 0.2
+    },
+    "Credit card": {
+      "n": 10,
+      "product_accuracy": 0.8,
+      "issue_accuracy": 0.2
+    },
+    "Money transfer, virtual currency, or money service": {
+      "n": 10,
+      "product_accuracy": 0.5,
+      "issue_accuracy": 0.5
+    }
+  },
+  "issue_confusions": [
+    {
+      "cfpb": "Problem with a purchase shown on your statement",
+      "agent": "Fraud or scam",
+      "count": 3
+    },
+    {
+      "cfpb": "Problem with a purchase shown on your statement",
+      "agent": "Problem with a company's investigation into an existing problem",
+      "count": 2
+    },
+    {
+      "cfpb": "Managing an account",
+      "agent": "Trouble accessing funds in your mobile or digital wallet",
+      "count": 2
+    },
+    {
+      "cfpb": "Problem caused by your funds being low",
+      "agent": "Fraud or scam",
+      "count": 2
+    },
+    {
+      "cfpb": "Unauthorized transactions or other transaction problem",
+      "agent": "Problem with a company's investigation into an existing problem",
+      "count": 2
+    },
+    {
+      "cfpb": "Other features, terms, or problems",
+      "agent": "Closing your account",
+      "count": 1
+    },
+    {
+      "cfpb": "Other features, terms, or problems",
+      "agent": "Other transaction problem",
+      "count": 1
+    },
+    {
+      "cfpb": "Problem when making payments",
+      "agent": "Trouble using your card",
+      "count": 1
+    },
+    {
+      "cfpb": "Managing an account",
+      "agent": "Problem caused by your funds being low",
+      "count": 1
+    },
+    {
+      "cfpb": "Problem with a lender or other company charging your account",
+      "agent": "Unauthorized transactions or other transaction problem",
+      "count": 1
+    },
+    {
+      "cfpb": "Managing an account",
+      "agent": "Fraud or scam",
+      "count": 1
+    },
+    {
+      "cfpb": "Managing an account",
+      "agent": "Problem with a company's investigation into an existing problem",
+      "count": 1
+    },
+    {
+      "cfpb": "Other transaction problem",
+      "agent": "Unauthorized transactions or other transaction problem",
+      "count": 1
+    },
+    {
+      "cfpb": "Fraud or scam",
+      "agent": "Credit monitoring or identity theft protection services",
+      "count": 1
+    },
+    {
+      "cfpb": "Confusing or missing disclosures",
+      "agent": "Other service problem",
+      "count": 1
+    }
+  ]
+}

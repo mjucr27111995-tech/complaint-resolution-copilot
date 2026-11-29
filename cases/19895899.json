@@ -1,0 +1,85 @@
+{
+  "complaint": {
+    "complaint_id": "19895899",
+    "source": "CFPB (data/build.csv)",
+    "date_received": "2026-03-02",
+    "cfpb_product": "Credit card",
+    "cfpb_issue": "Problem with a purchase shown on your statement",
+    "text": "On XX/XX/year> my wife and I placed an order for a couch through XXXX using Affirm as the payment method, when reviewing the order confirmation we discovered many details were incorrect and could not be edited so we cancelled the order and then reordered the couch again using Affirm as the payment method. That couch was delivered the following week and we thought that was the end of it, we also paid off the loan in full shortly thereafter. While monitoring affirm I noticed that the loan for the canceled couch was still active and so I contacted customer service and was instructed to file a dispute so I did. The dispute was declined within days so I again contacted customer service and after asking to speak to a higher level of care I was connected to a supervisor named XXXX. I explained the entire situation to her and submitted my evidence to her and she confirmed with me that she saw and reviewed it and agreed that I should not be responsible for this loan as the couch was cancelled and not delivered and walked me through the dispute process again. This dispute was also declined at which point I did another dispute and contacted the XXXX for assistance, I submitted all the evidence again and was told by Affirm through the XXXX that they would throughly investigate and work with me to resolve it. They came back to me after about 2 weeks and said I am responsible for the loan, I am past due on payment and they will be reporting me to credit bureaus if I dont start making payments, they also cut off all access to my affirmative credit line. They claim I did not provide sufficient evidence and wont inform me what sufficient evidence entails, I also can not dispute the matter again through affirm due to the length of time the loan is being shown as past due. I have a perfect payment history with affirm, except for this loan that isnt valid, and they are clearly not looking into this matter at more then a superficial level, they have cut off all contact with me and are currently putting my credit score and therefore my financial situation into jeopardy by their failure to properly look into the situation. It is my belief that Affirm isnt willing to work with me because they are simply hoping I will pay the loan and thus make them more money for a product I didnt even receive.",
+    "synth_error_reported_date": "2026-02-26",
+    "synth_new_account": false
+  },
+  "triage": {
+    "product": "Credit card",
+    "issue": "Problem with a company's investigation into an existing problem",
+    "risk": "Normal",
+    "risk_reason": "The complaint is about a disputed loan and investigation process, with no indication of unauthorized transactions or inability to access funds.",
+    "llm_risk": "Normal",
+    "keyword_hits": []
+  },
+  "rule": {
+    "regulation": "Reg Z",
+    "paragraph": "12 CFR 1026.13(c)(1)",
+    "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-B/section-1026.13#p-1026.13(c)(1)",
+    "why_this_rule": "The complaint describes a billing error dispute under Reg Z involving a credit card transaction and the creditor's investigation process, which is covered by Reg Z 1026.13.",
+    "citation_verified": true
+  },
+  "deadline": {
+    "due_date": "2026-03-30",
+    "due_date_verified": true,
+    "working": {
+      "rule": "Reg Z",
+      "paragraph": "12 CFR 1026.13(c)(1)",
+      "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-B/section-1026.13#p-1026.13(c)(1)",
+      "start_date": "2026-02-26",
+      "new_account": false,
+      "days_allowed": 30,
+      "day_type": "calendar days",
+      "weekend_days_skipped": [
+        "2026-03-28",
+        "2026-03-29"
+      ],
+      "holidays_skipped": [],
+      "due_date": "2026-03-30"
+    }
+  },
+  "draft_reply": "Thank you for contacting us about your dispute regarding the Affirm loan. We will send you a written acknowledgment of your dispute by March 30, 2026, as required by Regulation Z, 12 CFR 1026.13(c)(1). We will thoroughly investigate your claim and resolve the dispute within two complete billing cycles, no more than 90 days, as outlined in 12 CFR 1026.13(c)(2). We appreciate your patience while we work to address your concerns.",
+  "specialist_reason": "",
+  "resolution_steps": [
+    {
+      "step": "search",
+      "query": "credit card billing error investigation time limit dispute",
+      "regulation": "Reg Z",
+      "results": [
+        "12 CFR 1026.13(f)(3)",
+        "12 CFR 1026.13(d)(1)",
+        "12 CFR 1026.13(f)(1)"
+      ]
+    },
+    {
+      "step": "deadline_tool (MCP)",
+      "arguments": {
+        "rule": "Reg Z",
+        "error_reported_date": "2026-02-26",
+        "new_account": false
+      },
+      "due_date": "2026-03-30",
+      "paragraph": "12 CFR 1026.13(c)(1)",
+      "holidays_skipped": []
+    }
+  ],
+  "guardrail": {
+    "blocked": false,
+    "prompt_shields": "no attack detected",
+    "reply_check": "passed"
+  },
+  "status": "Ready to send (Normal risk, no approval needed)",
+  "approval": null,
+  "meta": {
+    "model": "gpt-4.1-mini",
+    "triage_prompt_version": "triage-v3",
+    "resolution_prompt_version": "resolution-v2",
+    "created_at": "2026-11-29T01:25:09+00:00",
+    "trace_id": "314f053f4dd26f0c5efca96682fe74c1"
+  }
+}

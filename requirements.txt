@@ -1,0 +1,9 @@
+azure-search-documents
+python-dotenv
+openai
+azure-ai-projects
+azure-identity
+mcp
+azure-storage-blob
+azure-monitor-opentelemetry
+azure-ai-evaluation
