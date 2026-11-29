@@ -50,6 +50,10 @@ Basic Streamlit front end (`src/app.py`), three tabs. Screenshots are from real 
 
 ![Run a complaint](docs/images/ui_1_run_form.png)
 
+**After clicking Run** (the brief's example): the case appears below the form: product, issue, risk High, Reg E §1005.11(c)(1) with link, due **Mon 16 Mar 2026** with its working (4 weekend days skipped), the cited draft reply, and "Pending approval" (the approval email has been sent; "Check approval" picks up the reviewer's decision). The trace ID at the bottom opens the trace in Application Insights.
+
+![After clicking Run](docs/images/ui_1b_run_result.png)
+
 **2. Ask the regulations**: the brief's test question returns the paragraphs with ID and link (hybrid search; §1005.11(c)(1) is the 10-business-day rule).
 
 ![Ask the regulations](docs/images/ui_2_ask_regulations.png)

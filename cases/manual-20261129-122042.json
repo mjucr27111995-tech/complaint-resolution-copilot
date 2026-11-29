@@ -1,0 +1,94 @@
+{
+  "complaint": {
+    "complaint_id": "manual-20261129-122042",
+    "source": "typed in",
+    "date_received": null,
+    "cfpb_product": null,
+    "cfpb_issue": null,
+    "text": "Checking account. $400 was taken from my account by a transfer I didn't make. I called the bank and nothing happened.",
+    "synth_error_reported_date": "2026-03-02",
+    "synth_new_account": false
+  },
+  "triage": {
+    "product": "Checking or savings account",
+    "issue": "Problem with a lender or other company charging your account",
+    "risk": "High",
+    "risk_reason": "Money left the account without the customer's permission indicating unauthorized transaction.",
+    "llm_risk": "High",
+    "keyword_hits": [
+      "didn't make"
+    ]
+  },
+  "rule": {
+    "regulation": "Reg E",
+    "paragraph": "12 CFR 1005.11(c)(1)",
+    "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.11#p-1005.11(c)(1)",
+    "why_this_rule": "The complaint describes an unauthorized electronic fund transfer, which is defined as an error under Reg E 12 CFR 1005.11(a)(1)(i).",
+    "citation_verified": true
+  },
+  "deadline": {
+    "due_date": "2026-03-16",
+    "due_date_verified": true,
+    "working": {
+      "rule": "Reg E",
+      "paragraph": "12 CFR 1005.11(c)(1)",
+      "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.11#p-1005.11(c)(1)",
+      "start_date": "2026-03-02",
+      "new_account": false,
+      "days_allowed": 10,
+      "day_type": "business days",
+      "weekend_days_skipped": [
+        "2026-03-07",
+        "2026-03-08",
+        "2026-03-14",
+        "2026-03-15"
+      ],
+      "holidays_skipped": [],
+      "due_date": "2026-03-16"
+    }
+  },
+  "draft_reply": "We have received your report about the unauthorized $400 transfer from your checking account. Under Regulation E, we will investigate this issue and determine whether an error occurred by March 16, 2026. After our investigation, we will notify you of the results within 3 business days. Thank you for your patience as we work to resolve this matter promptly.",
+  "specialist_reason": "",
+  "resolution_steps": [
+    {
+      "step": "search",
+      "query": "unauthorized electronic fund transfer error",
+      "regulation": "Reg E",
+      "results": [
+        "12 CFR 1005.11(a)(1)",
+        "12 CFR 1005.11(c)(4)",
+        "12 CFR 1005.11(c)(2)"
+      ]
+    },
+    {
+      "step": "deadline_tool (MCP)",
+      "arguments": {
+        "rule": "Reg E",
+        "error_reported_date": "2026-03-02",
+        "new_account": false
+      },
+      "due_date": "2026-03-16",
+      "paragraph": "12 CFR 1005.11(c)(1)",
+      "holidays_skipped": []
+    }
+  ],
+  "guardrail": {
+    "blocked": false,
+    "prompt_shields": "no attack detected",
+    "reply_check": "passed"
+  },
+  "status": "Pending approval",
+  "approval": {
+    "status": "Pending",
+    "requested_at": "2026-11-29T06:51:23+00:00",
+    "sent_via": "Logic App complaint-copilot-approval (Gmail)",
+    "logic_app_reply": "approval email sent"
+  },
+  "meta": {
+    "model": "gpt-4.1-mini",
+    "triage_prompt_version": "triage-v3",
+    "resolution_prompt_version": "resolution-v2",
+    "created_at": "2026-11-29T06:51:19+00:00",
+    "trace_id": "e72ddf74021b3e68603999936f8c9d37"
+  }
+}
