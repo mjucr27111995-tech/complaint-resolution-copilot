@@ -43,8 +43,9 @@ def dataset_options():
     for name in ["build.csv", "eval.csv"]:
         with open(os.path.join(ROOT, "data", name), encoding="utf-8") as f:
             for r in csv.DictReader(f):
-                short = r["Product"].split(",")[0]
-                options.append(r["Complaint ID"] + "  |  " + short + "  |  " + r["Consumer complaint narrative"][:70].replace("\n", " ") + "...")
+                # ID + start of the text only. The CFPB Product/Issue labels are the
+                # answer key for the eval and are never sent to the agents.
+                options.append(r["Complaint ID"] + "  |  " + r["Consumer complaint narrative"][:90].replace("\n", " ") + "...")
     return options
 
 
