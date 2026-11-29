@@ -20,22 +20,19 @@ from approval import get_decision  # noqa: E402
 from audit import write_audit_row  # noqa: E402
 
 
-def main():
-    if len(sys.argv) != 2:
-        raise SystemExit("Usage: python src/check_approval.py <complaint id>")
-    case_id = sys.argv[1]
+def apply_decision(case_id):
+    """Read the reviewer's decision and update the case file + audit row.
+    Returns (record, message)."""
     path = os.path.join(ROOT, "cases", case_id + ".json")
     with open(path, encoding="utf-8") as f:
         record = json.load(f)
 
     if not record.get("approval"):
-        print("Case", case_id, "did not need approval. Status:", record["status"])
-        return
+        return record, "This case did not need approval. Status: " + record["status"]
 
     decision = get_decision(case_id)
     if decision is None or decision["status"] == "Pending":
-        print("Case", case_id, "- still waiting for the reviewer. Status:", record["status"])
-        return
+        return record, "Still waiting for the reviewer."
 
     record["status"] = decision["status"]   # Approved or Rejected
     record["approval"]["status"] = decision["status"]
@@ -45,13 +42,22 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         json.dump(record, f, indent=2, ensure_ascii=False)
     write_audit_row(record)   # update the case's audit row with the decision
+    return record, decision["status"] + " by " + decision["approver"]
 
-    print("Case", case_id)
-    print("  Status:   ", record["status"])
-    print("  Approver: ", decision["approver"])
-    print("  Comment:  ", decision["comment"] or "(none)")
-    print("  Decided:  ", decision["decided_at"])
-    print("  Case file updated:", path)
+
+def main():
+    if len(sys.argv) != 2:
+        raise SystemExit("Usage: python src/check_approval.py <complaint id>")
+    case_id = sys.argv[1]
+    record, message = apply_decision(case_id)
+    print("Case", case_id, "-", message)
+    approval = record.get("approval") or {}
+    if approval.get("decided_at"):
+        print("  Status:   ", record["status"])
+        print("  Approver: ", approval["approver"])
+        print("  Comment:  ", approval["comment"] or "(none)")
+        print("  Decided:  ", approval["decided_at"])
+        print("  Case file updated:", os.path.join(ROOT, "cases", case_id + ".json"))
 
 
 if __name__ == "__main__":

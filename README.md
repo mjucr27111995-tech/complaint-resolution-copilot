@@ -40,7 +40,8 @@ case file (cases/) · audit row (audit/audit_log.csv) · trace (Application Insi
 
 | Path | What |
 |---|---|
-| `src/run_case.py` | **Entry point**: one complaint → one case record |
+| `src/run_case.py` | **Entry point**: one complaint → one case record (console) |
+| `src/app.py` | Basic web page (Streamlit): run a complaint, ask the regulations, cases & audit log |
 | `src/triage_agent.py` | Triage Agent (Azure AI Foundry prompt agent, JSON-schema output) |
 | `src/resolution_agent.py` | Resolution Agent (function tool for search + MCP tool for deadlines) |
 | `src/deadline_tool.py` | Deadline calculator — plain Python, no AI |
@@ -102,6 +103,9 @@ python scripts\split_regulations.py                          # -> data/regulatio
 ## Run
 
 ```powershell
+# web page (basic front end)
+.venv\Scripts\streamlit run src\app.py
+
 # one complaint from the data
 .venv\Scripts\python src\run_case.py 20825931
 

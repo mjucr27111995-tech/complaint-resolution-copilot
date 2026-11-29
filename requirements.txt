@@ -7,3 +7,4 @@ mcp
 azure-storage-blob
 azure-monitor-opentelemetry
 azure-ai-evaluation
+streamlit
